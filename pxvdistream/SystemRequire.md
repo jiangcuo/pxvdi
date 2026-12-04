@@ -13,6 +13,7 @@
 | Windows 11 Enterprise 21H2 ～ 25H2 | ✓ | ✓ | ✓ |
 | **Windows 11 Enterprise LTSC 2024** | ✓ | ✓ | ✓ |
 | Windows 10 / 11 专业版及家庭版 | ✓ | ✗ | ✗ |
+| Windows 10 / 11 多会话版本 | ✓ | ✓ | ✓ |
 
 ### 服务器操作系统
 
