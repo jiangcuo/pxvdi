@@ -2,6 +2,7 @@ import DefaultTheme from 'vitepress/theme'
 import { onMounted, watch, nextTick } from 'vue'
 import { useRoute } from 'vitepress'
 import DocScreenshot from './DocScreenshot.vue'
+import './custom.css'
 
 export default {
   extends: DefaultTheme,

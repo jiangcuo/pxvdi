@@ -8,6 +8,8 @@
 
 | 操作系统 | 远程控制 | 虚拟屏 | 远程会话 |
 |---|:---:|:---:|:---:|
+| Windows 7 sp1 | ✓ | ✗  | ✗ |
+| Windows 8.1 | ✓ | ✗  | ✗ |
 | Windows 10 Enterprise LTSC 2019 | ✓ | ✗ | ✗ |
 | **Windows 10 Enterprise LTSC 2021** | ✓ | ✓ | ✓ |
 | Windows 11 Enterprise 21H2 ～ 25H2 | ✓ | ✓ | ✓ |
@@ -19,6 +21,8 @@
 
 | 操作系统 | 远程控制 | 虚拟屏 | 远程会话 |
 |---|:---:|:---:|:---:|
+| Windows Server 2008 r2 | ✓ | ✗ | ✗ |
+| Windows Server 2012 | ✓ | ✗ | ✗ |
 | Windows Server 2019 | ✓ | ✗ | ✗ |
 | **Windows Server 2022** | ✓ | ✓ | ✓ |
 | **Windows Server 2025** | ✓ | ✓ | ✓ |

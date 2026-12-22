@@ -104,6 +104,7 @@ onBeforeUnmount(restoreScroll)
   margin: 28px auto 32px;
 }
 
+.doc-screenshot--full { max-width: 600px; }
 .doc-screenshot--settings { max-width: 560px; }
 .doc-screenshot--dialog { max-width: 320px; }
 .doc-screenshot--detail { max-width: 480px; }
@@ -111,7 +112,9 @@ onBeforeUnmount(restoreScroll)
 .doc-screenshot__trigger {
   position: relative;
   display: block;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--vp-c-divider);
@@ -128,7 +131,9 @@ onBeforeUnmount(restoreScroll)
 
 .doc-screenshot__trigger img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 460px;
   height: auto;
 }
 

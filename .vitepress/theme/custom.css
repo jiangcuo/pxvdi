@@ -1,0 +1,26 @@
+/* 文档正文中的 Markdown 图片统一居中并限制最大尺寸 */
+.vp-doc img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 600px);
+  max-height: 460px;
+  margin: 20px auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 5%);
+}
+
+/* DocScreenshot 组件内部图片由组件自身样式控制，避免叠加边框与限制弹窗放大 */
+.vp-doc .doc-screenshot img {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.vp-doc .doc-screenshot__preview-body img {
+  margin: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 160px);
+}

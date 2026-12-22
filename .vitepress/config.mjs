@@ -195,6 +195,7 @@ export default defineConfig({
             collapsed: true,
             items: [
               { text: '服务端', link: 'history/server'},
+              { text: 'PxvdiStream', link: 'history/PxvdiStream'},
               { text: '客户端', link: 'history/client' },
               { text: '瘦客户端系统', link: 'history/thinclient-gtk' },
               { text: '网页版', link: 'history/html5' },

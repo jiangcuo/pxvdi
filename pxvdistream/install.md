@@ -12,14 +12,44 @@ PXVDIStream Agent 安装在需要被远程访问的桌面上，适用于虚拟�
 
 [下载 PXVDIStream 安装包](https://mirrors.lierfang.com/pxcloud/pxvdi/PxvdiStream/)，按目标操作系统和 CPU 架构选择版本。平台接入还需准备 PXVDI Server 地址和端口。
 
-## Windows 安装
+## Windows 安装与升级
 
-1. 在目标桌面运行 Windows 安装程序，按安装向导完成服务及相应组件安装。
-2. 在实际安装目录找到 `pxvdistream.conf`。配置目录为 `C:\Program Files\lierfang\pxvdistream`，自定义安装时以实际位置为准。
-3. 使用管理员权限编辑配置；也可先复制文件到可编辑位置，修改后再放回原安装目录。
-4. 按下文配置平台地址，保存后在 Windows 服务管理器中重启 PXVDIStream 服务，或重启桌面系统。
+双击安装器，会进入模式选择。如果你的系统符合兼容性的要求，可以选择对应的模式，如果不知道两种模式的作用，请参考上一节
 
-需要虚拟显示或独立会话时，还应按系统兼容性页面准备相应驱动、角色和运行环境。安装后从客户端建立连接，验证桌面画面、输入和所需重定向功能。
+![alt text](../img/pxvdiinstaller1.png)
+
+下面分别介绍两种模式的安装过程
+
+### 以远程控制模式安装
+
+进入远程控制模式安装后，需输入服务器地址并选择是否安装虚拟屏：
+
+![远程控制模式配置](../img/pxvdiinstaller2.png)
+
+- **服务器地址**：PXVDI 服务端地址，格式为 `ip:port` 或 `域名:port`（例如 `10.20.1.1:3002` 或 `vdesk.lierfang.com`）；省略端口时默认为 `443`。可先在浏览器中打开该地址确认能正常访问 PXVDI Server。
+- **虚拟屏**：基于 IDDC 设计的虚拟显示器。开启后，远程连接时将启用虚拟屏并禁用物理屏；**仅在开启虚拟屏（或本机接有多块物理显示器）时支持客户端多屏会话**。
+
+### 以 RDSH 模式安装
+
+RDSH 模式默认安装并启用全部虚拟驱动，因此只需填写服务器地址（格式要求与远程控制模式一致）：
+
+![RDSH 模式配置](../img/pxvdiinstaller6.png)
+
+### 公共后续步骤（驱动检测与完成安装）
+
+上述两种模式点击「下一步」后，均进入以下相同步骤：
+
+1. **驱动检测**：系统会自动检查当前 Windows 版本对各项虚拟驱动的兼容性。Windows 10 1903 及以上版本（含 Windows 11、Windows Server 2022/2025）通常全部可用；若低版本系统提示部分驱动不可用，直接继续即可，安装程序会自动跳过不兼容项。
+
+![驱动检测](../img/pxvdiinstaller3.png)
+
+2. **Pxvdi Performance Tracker 快捷方式**：[Pxvdi Performance Tracker](./PxvdiPerfmanceTracker.md) 用于查看连接延迟、配置服务与 RDSH 多卡性能组以及修复驱动。可按需勾选是否为所有用户创建桌面快捷方式（不勾选也可在开始菜单中找到）。
+
+![快捷方式安装](../img/pxvdiinstaller4.png)
+
+3. **开始安装**：确认配置无误后点击安装，等待完成即可。
+
+![完成安装](../img/pxvdiinstaller5.png)
 
 ## Linux 安装
 
@@ -108,7 +138,9 @@ password=xxx
 ```
 只需要配置账号密码即可。
 
-### web直连访问
+### Web 直连访问
+
+在配置中增加 `web=true` 即可启用内置 Web 客户端（Windows 端也可通过 [Pxvdi Performance Tracker](./PxvdiPerfmanceTracker.md#服务与配置) 开关启用）：
 
 ```ini
 rdsh=false
@@ -117,7 +149,8 @@ username=xxx
 password=xxx
 web=true
 ```
-开启web就可以通过https://ip:9923 网页访问
+
+启用并重启服务后，放行目标主机的 **9923** 端口，即可通过浏览器访问 `https://<主机IP>:9923`（默认使用自签名证书，首次打开需在浏览器中确认继续访问）。
 
 ### 启动与检查服务
 
